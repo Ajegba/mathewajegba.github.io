@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Mathew Ujah Ajegba — Computer Scientist, Clinical Data Systems &amp; Technical AI Safety</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Briefing tags & secondary controls */
+      --tag-warm-bg: #f5e6c4;
+      --btn-secondary-border: #c8c4b8;
+      --secondary-soft: #e6eef1;
+      --positive-soft: #e4f0ea;
+      --error-soft: #fbeae8;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Masthead Navigation */
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Editorial Typography */
+    h1, h2, h3, h4 { margin: 0; color: var(--on-surface); }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      max-width: 28ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.38;
+      margin-top: var(--space-sm);
+      max-width: 58ch;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Hero Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-sm);
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+    .filter-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Figure Cards & Asides */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-tight {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Dossier Summary Card */
+    .dossier-list {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dossier-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .dossier-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .dl-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .dl-val {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tags & Status Chips */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      background-color: var(--tag-warm-bg);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tag-slate {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-error {
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.4rem + 1.8vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Split Grids */
+    .split-grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Chart Container */
+    .chart-wrap {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .source-line {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* RDP Interactive Lab */
+    .rdp-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .math-box {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    .rdp-readouts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .readout-tile {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .readout-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* SVG Plot */
+    .svg-frame {
+      width: 100%;
+      min-height: 300px;
+      display: block;
+      margin-top: var(--space-md);
+    }
+
+    /* Interactive Resume Cards */
+    .resume-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .resume-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .resume-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .resume-role {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .resume-org {
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .resume-period {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .resume-bullets {
+      margin: var(--space-md) 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .resume-detail-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: none;
+    }
+    .resume-detail-panel.is-open {
+      display: block;
+    }
+
+    /* Credentials Showcase */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cert-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .cert-card:hover {
+      background-color: var(--surface-container);
+    }
+    .cert-card.is-selected {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 3px 0 0 var(--primary-container), 0 0 0 1px var(--primary);
+    }
+    .cert-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .cert-issuer {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .cert-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .td-mono {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: 2.25rem;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .form-status {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .form-status.is-visible {
+      display: block;
+    }
+    .form-status.is-error {
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+    .form-status.is-success {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Inline Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container Query Adaptation */
+    @container (max-width: 480px) {
+      .resume-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-grid,
+      .split-grid-asymmetric,
+      .split-grid-balanced {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .masthead-nav {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD & HERO DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">
+            <i data-lucide="shield-check" style="width:14px;height:14px;" aria-hidden="true"></i>
+            PROFILE DOSSIER
+          </span>
+          <span class="dossier-meta">JOS, NIGERIA • B.SC. CS • JUTH EMR • AFRISPARC</span>
+        </div>
+        <nav class="masthead-nav" aria-label="Section navigation">
+          <a class="nav-link" href="#impact">Impact</a>
+          <a class="nav-link" href="#research">AI Safety</a>
+          <a class="nav-link" href="#resume">Resume</a>
+          <a class="nav-link" href="#credentials">Credentials</a>
+          <a class="nav-link" href="#academic">Academic</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-kicker">TECHNICAL PROFILE • UPDATED DECEMBER 2026</p>
+          <h1 class="hero-title">Mathew Ujah Ajegba</h1>
+          <p class="standfirst">
+            Computer Scientist, Data Processing Officer (JUTH), AfriSPARC AI Policy Specialist, &amp; Technical AI Safety Researcher (Focus: Interactive Model Rate-Distortion-Perception Safety Explorer).
+          </p>
+          <p class="prose">
+            I engineer resilient clinical data systems in high-consequence hospital environments and study mathematical bounds for frontier AI safety. At JUTH, pivoting a stalled Electronic Medical Records rollout into a phased, ward-aligned architecture cut patient referral wait times by 65% with zero clinical downtime. Targeting a full-time career transition into frontier AI safety, my research centers on the <strong>Interactive Model Rate-Distortion-Perception (RDP) Safety Explorer</strong>—developing mathematical loss function bounds, empirical evaluation benchmarks, and open-source red-teaming pipelines to prevent hallucination drift and catastrophic alignment failure in fine-tuned generative models.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#resume">
+              <i data-lucide="file-text" style="width:16px;height:16px;" aria-hidden="true"></i>
+              Inspect Interactive Resume
+            </a>
+            <a class="btn btn-secondary" href="#research">
+              <i data-lucide="sliders-horizontal" style="width:16px;height:16px;" aria-hidden="true"></i>
+              Explore RDP Safety Lab
+            </a>
+            <button type="button" class="btn btn-secondary" id="hero-copy-email-btn" onclick="copyTextValue(`matthewajegba@gmail.com`, `hero-copy-email-btn`, `Copy Email`)">
+              <i data-lucide="copy" style="width:16px;height:16px;" aria-hidden="true"></i>
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <aside class="figure-card" aria-label="Executive dossier summary">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-meta">EXECUTIVE SNAPSHOT</span>
+            <span class="tag tag-positive">ACTIVE RESEARCHER</span>
+          </div>
+          <ul class="dossier-list">
+            <li>
+              <span class="dl-key">Current Clinical Role</span>
+              <span class="dl-val">Data Processing Officer, JUTH (2023–2026)</span>
+            </li>
+            <li>
+              <span class="dl-key">AI Policy &amp; Strategy</span>
+              <span class="dl-val">AfriSPARC Certified (AI Policy &amp; Governance, 2026)</span>
+            </li>
+            <li>
+              <span class="dl-key">Technical Research Focus</span>
+              <span class="dl-val">Interactive Model RDP Safety Explorer &amp; Loss Function Bounds</span>
+            </li>
+            <li>
+              <span class="dl-key">Academic Foundation</span>
+              <span class="dl-val">B.Sc. Computer Science, University of Jos (2021)</span>
+            </li>
+            <li>
+              <span class="dl-key">Analytics &amp; Tooling</span>
+              <span class="dl-val">Python, SQL, SPSS, MS Power BI, EMR Systems</span>
+            </li>
+            <li>
+              <span class="dl-key">Languages &amp; Base</span>
+              <span class="dl-val">English (Fluent), Hausa (Fluent), Idoma (Native) — Jos, Nigeria</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <main class="page-grid" style="padding:0; max-width:100%; gap: var(--space-2xl);">
+
+      <!-- SECTION 01: EMR DEPLOYMENT & CLINICAL IMPACT -->
+      <section id="impact" class="reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">01 / CLINICAL INFRASTRUCTURE</span>
+            <span class="dossier-meta">JUTH EMR &amp; HEALTHGRID INITIATIVE</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Phased EMR Architecture Cut Clinical Referral Wait Times by 65%</h2>
+        <p class="standfirst">
+          Replacing fragile paper-chase referrals with audited, department-by-department digital workflows under live hospital constraints.
+        </p>
+
+        <div class="kpi-grid">
+          <article class="figure-card-tight">
+            <div class="kpi-label">Referral Wait Reduction</div>
+            <div class="kpi-value">65%</div>
+            <p class="kpi-note">Cut manual 4-hour (~240 min) referral turnaround down to under 90 minutes at JUTH; scaling toward 70%.</p>
+          </article>
+          <article class="figure-card-tight">
+            <div class="kpi-label">Admin Time Reclaimed</div>
+            <div class="kpi-value">12 hrs/wk</div>
+            <p class="kpi-note">Saved weekly across administrative teams by eliminating manual file chasing and phone coordination.</p>
+          </article>
+          <article class="figure-card-tight">
+            <div class="kpi-label">Staff Onboarded</div>
+            <div class="kpi-value">28 Staff</div>
+            <p class="kpi-note">Medical and administrative personnel trained across 3 expanded clinical departments.</p>
+          </article>
+          <article class="figure-card-tight">
+            <div class="kpi-label">Clinical Downtime</div>
+            <div class="kpi-value">0 hrs</div>
+            <p class="kpi-note">Zero-downtime clinical continuity during rollout; awarded 2025 JUTH CMD Certificate of Appreciation.</p>
+          </article>
+        </div>
+
+        <div class="split-grid-asymmetric">
+          <div class="aside-box">
+            <span class="index-num">DEPLOYMENT STRATEGY</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.35rem; margin-top: var(--space-sm);">
+              From Monolithic Friction to Phased Systems Integrity
+            </h3>
+            <p class="prose-muted" style="color: var(--on-surface);">
+              When initial hospital-wide EMR adoption met staff friction and risks of data entry errors, I pivoted the deployment from a monolithic launch to a phased, department-by-department rollout. Re-configuring database permission hierarchies, verification pipelines, and audit trails aligned digital inputs with actual ward workflows.
+            </p>
+            <p class="prose-muted" style="color: var(--on-surface);">
+              Extending these lessons outside the hospital, I lead a programming team building <strong>Healthgrid</strong>—a digital referral and patient data platform engineered for Nigerian clinics, with a planned NPHCDA pilot targeting 15 rural primary care centers and 5,000+ patients in Year 1.
+            </p>
+            <div class="filter-row" style="margin-bottom: 0;">
+              <button type="button" class="filter-btn is-active" id="scenario-juth-btn" onclick="setImpactScenario(`juth`)">JUTH Live EMR (2023–2026)</button>
+              <button type="button" class="filter-btn" id="scenario-healthgrid-btn" onclick="setImpactScenario(`healthgrid`)">Healthgrid Rural Pilot (Target)</button>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <div class="chart-title" id="impact-chart-title">JUTH Referral Turnaround: Manual Paper vs. Digital EMR</div>
+            <div class="chart-sub" id="impact-chart-sub">Average clinical referral completion time in minutes (lower is better)</div>
+            <div class="chart-wrap">
+              <canvas id="impactChart" aria-label="EMR and Healthgrid clinical impact chart"></canvas>
+            </div>
+            <p class="source-line" id="impact-chart-source">
+              Source: Jos University Teaching Hospital (JUTH) EMR deployment records &amp; Healthgrid NPHCDA pilot specification.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: TECHNICAL AI SAFETY & RDP RESEARCH LAB -->
+      <section id="research" class="reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">02 / TECHNICAL AI SAFETY</span>
+            <span class="dossier-meta">ALIGNMENT, RDP TRADEOFFS &amp; GOVERNANCE</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Preventing Catastrophic Failures Through Mathematical Bounds &amp; Red-Teaming</h2>
+        <p class="standfirst">
+          Bridging algorithmic computer science with frontier model evaluation, Rate-Distortion-Perception theory, and regional AI governance.
+        </p>
+
+        <div class="three-col-grid">
+          <article class="figure-card">
+            <span class="index-num">01 / THEORY</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin-top: var(--space-sm);">
+              Rate-Distortion-Perception Tradeoffs
+            </h3>
+            <p class="prose-muted">
+              Examining how optimizing generative models for extreme perceptual realism under constrained bit-rates forces higher reconstruction distortion—driving hallucination risks unless bounded by safety-aware loss functions.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Loss Function Bounds</span>
+              <span class="tag tag-slate">Hallucination Limits</span>
+            </div>
+          </article>
+
+          <article class="figure-card">
+            <span class="index-num">02 / EVALUATION</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin-top: var(--space-sm);">
+              Frontier Model Robustness &amp; Auditing
+            </h3>
+            <p class="prose-muted">
+              Applying B.Sc. Computer Science foundations in Python, algorithms, and discrete math—alongside JUTH audit-trail engineering—to mechanistic interpretability, RLHF failure modes, and federated learning safety.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Adversarial Robustness</span>
+              <span class="tag tag-slate">Empirical Benchmarks</span>
+            </div>
+          </article>
+
+          <article class="figure-card">
+            <span class="index-num">03 / GOVERNANCE</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin-top: var(--space-sm);">
+              AfriSPARC Strategy &amp; Regional Red-Teaming
+            </h3>
+            <p class="prose-muted">
+              Certified in AI Policy Research &amp; Governance (AfriSPARC, Oct 2026) under Executive Director Ifeoma Ilechukwu; developing technical red-teaming protocols for foundation models in high-stakes public infrastructure.
+            </p>
+            <div class="tag-row">
+              <span class="tag">AfriSPARC Fellow</span>
+              <span class="tag tag-slate">Critical Infrastructure</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive RDP Tradeoff Explorer -->
+        <div class="figure-card" style="margin-top: var(--space-lg);">
+          <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">INTERACTIVE MODEL</span>
+              <span class="dossier-meta">RATE-DISTORTION-PERCEPTION (RDP) SAFETY EXPLORER</span>
+            </div>
+            <span class="tag tag-slate" id="rdp-regime-badge">Verified Bound</span>
+          </div>
+
+          <div class="split-grid-balanced" style="margin-top: 0;">
+            <div>
+              <h3 style="font-family: var(--font-headline); font-size: 1.35rem;">
+                Inspecting the Tension Between Realism, Distortion &amp; Safety
+              </h3>
+              <p class="prose-muted">
+                In generative AI compression and reconstruction, the classical Rate-Distortion bound expands into a three-way Rate-Distortion-Perception formulation. Pushing a model toward near-zero perceptual divergence (high realism) under a tight information rate pushes distortion upward—creating plausible-sounding but factually ungrounded outputs unless penalized by explicit safety bounds.
+              </p>
+
+              <div class="math-box" id="rdp-katex-box" aria-label="Rate-Distortion-Perception mathematical formulation">
+                R(D, P) = min I(X; X_hat) subject to E[Delta(X, X_hat)] &lt;= D and d(p_X, p_X_hat) &lt;= P
+              </div>
+
+              <div class="rdp-controls">
+                <div class="control-group">
+                  <div class="control-header">
+                    <label class="field-label" for="slider-rate">Information Rate / Capacity Budget (R bits/dim)</label>
+                    <span class="control-val" id="val-rate">2.00</span>
+                  </div>
+                  <input type="range" id="slider-rate" min="0.6" max="3.8" step="0.1" value="2.0" oninput="updateRdpRate(this.value)">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label class="field-label" for="slider-lambda">Perceptual Realism Weight (lambda_P)</label>
+                    <span class="control-val" id="val-lambda">0.45</span>
+                  </div>
+                  <input type="range" id="slider-lambda" min="0.0" max="1.0" step="0.05" value="0.45" oninput="updateRdpLambda(this.value)">
+                </div>
+
+                <div class="filter-row" style="margin: var(--space-xs) 0 0;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="applyRdpPreset(2.8, 0.25)">High-Fidelity Clinical Mode</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="applyRdpPreset(2.0, 0.50)">Balanced Generative Regime</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="applyRdpPreset(1.1, 0.90)">Unconstrained Realism Risk</button>
+                </div>
+              </div>
+
+              <div class="rdp-readouts">
+                <div class="readout-tile">
+                  <div class="dl-key">Distortion (D*)</div>
+                  <div class="readout-num" id="rdp-out-distortion">0.184</div>
+                </div>
+                <div class="readout-tile">
+                  <div class="dl-key">Perceptual Gap (P)</div>
+                  <div class="readout-num" id="rdp-out-perception">0.142</div>
+                </div>
+                <div class="readout-tile">
+                  <div class="dl-key">Drift / Hallucination Risk</div>
+                  <div class="readout-num" id="rdp-out-risk">0.29</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="chart-title">Conceptual R-D vs. Safety-Constrained R-D-P Frontier</div>
+              <div class="chart-sub">Solid slate: MSE-optimal R(D) bound • Gold: Realism-constrained R(D,P) shift • Dot: Active operating point</div>
+              <svg id="rdp-svg" class="svg-frame" viewBox="0 0 500 320" role="img" aria-label="Interactive Rate-Distortion-Perception tradeoff curve">
+                <line x1="56" y1="270" x2="470" y2="270" stroke="var(--on-surface)" stroke-width="1.5"></line>
+                <line x1="56" y1="28" x2="56" y2="270" stroke="var(--on-surface)" stroke-width="1.5"></line>
+
+                <line x1="56" y1="210" x2="470" y2="210" stroke="var(--outline-variant)" stroke-dasharray="3 4"></line>
+                <line x1="56" y1="150" x2="470" y2="150" stroke="var(--outline-variant)" stroke-dasharray="3 4"></line>
+                <line x1="56" y1="90" x2="470" y2="90" stroke="var(--outline-variant)" stroke-dasharray="3 4"></line>
+
+                <!-- Safety threshold zone -->
+                <rect id="rdp-risk-zone" x="300" y="28" width="170" height="242" fill="var(--error-soft)" opacity="0.55"></rect>
+                <text x="385" y="48" text-anchor="middle" fill="var(--error)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">ELEVATED DRIFT ZONE</text>
+
+                <!-- Classical R(D) curve -->
+                <path id="rdp-base-curve" fill="none" stroke="var(--data-1)" stroke-width="2.5"></path>
+                <!-- Realism-constrained R(D,P) curve -->
+                <path id="rdp-shifted-curve" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="6 4"></path>
+
+                <!-- Operating point -->
+                <line id="rdp-guide-x" stroke="var(--on-surface-variant)" stroke-width="1" stroke-dasharray="2 3"></line>
+                <line id="rdp-guide-y" stroke="var(--on-surface-variant)" stroke-width="1" stroke-dasharray="2 3"></line>
+                <circle id="rdp-point" r="6.5" fill="var(--data-4)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+                <text id="rdp-point-label" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)"></text>
+
+                <!-- Direct curve labels -->
+                <text x="86" y="72" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-1)">R(D) Distortion-Optimal</text>
+                <text x="190" y="114" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">R(D, P) Realism-Bounded</text>
+
+                <!-- Axes labels -->
+                <text x="263" y="304" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">DISTORTION ERROR (D)</text>
+                <text x="18" y="149" text-anchor="middle" transform="rotate(-90 18 149)" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">RATE R (BITS/DIM)</text>
+              </svg>
+              <p class="source-line">
+                Conceptual analytical model illustrating Blau &amp; Michaeli RDP tradeoffs applied to generative model hallucination bounds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: INTERACTIVE RESUME & COMPETENCIES -->
+      <section id="resume" class="reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">03 / CURRICULUM VITAE</span>
+            <span class="dossier-meta">EXPERIENCE, ARCHITECTURE &amp; COMPETENCIES</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Operational Track Record Across Clinical IT, Public Health &amp; Systems Engineering</h2>
+        <p class="standfirst">
+          Filter roles by domain and expand technical architecture notes to inspect systems, databases, and stakeholder outcomes.
+        </p>
+
+        <div class="filter-row" role="group" aria-label="Filter experience by domain">
+          <button type="button" class="filter-btn is-active" data-filter="all" onclick="filterResume(`all`, this)">All Roles (6)</button>
+          <button type="button" class="filter-btn" data-filter="clinical" onclick="filterResume(`clinical`, this)">Clinical &amp; Data Systems</button>
+          <button type="button" class="filter-btn" data-filter="ngo" onclick="filterResume(`ngo`, this)">Public Health &amp; NGO</button>
+          <button type="button" class="filter-btn" data-filter="engineering" onclick="filterResume(`engineering`, this)">Systems &amp; Web Engineering</button>
+        </div>
+
+        <div id="resume-container" class="resume-list"></div>
+
+        <!-- Core Competencies 3-Column Matrix -->
+        <div class="three-col-grid" style="margin-top: var(--space-xl);">
+          <div class="aside-box">
+            <span class="index-num">COMPETENCY 01</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.2rem; margin-top: var(--space-sm);">Technology &amp; Systems Execution</h3>
+            <p class="prose-muted" style="color: var(--on-surface);">
+              EMR implementation, systems administration, Python programming, database architecture &amp; permission hierarchies, web development &amp; hosting, network configuration, and hospital IT support.
+            </p>
+          </div>
+          <div class="aside-box">
+            <span class="index-num">COMPETENCY 02</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.2rem; margin-top: var(--space-sm);">Data Analytics &amp; AI Governance</h3>
+            <p class="prose-muted" style="color: var(--on-surface);">
+              Statistical analysis and visualization (SPSS, MS Power BI), anomaly detection, data integrity &amp; audit verification, AI Strategy &amp; Policy (AfriSPARC), and RDP safety bound research.
+            </p>
+          </div>
+          <div class="aside-box">
+            <span class="index-num">COMPETENCY 03</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.2rem; margin-top: var(--space-sm);">Project &amp; Field Leadership</h3>
+            <p class="prose-muted" style="color: var(--on-surface);">
+              Phased program rollout, clinical change management, stakeholder coordination, community mobilization (Jhpiego RISE), technical team mentoring, and cross-functional communication.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: CERTIFICATIONS & CREDENTIALS SHOWCASE -->
+      <section id="credentials" class="reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">04 / CREDENTIALS ARCHIVE</span>
+            <span class="dossier-meta">CERTIFICATIONS, HONORS &amp; ATTESTATIONS</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Verified Institutional Credentials &amp; Technical Certifications</h2>
+        <p class="standfirst">
+          Select any credential card to inspect issuing authority, verification codes, signatories, and applied competencies.
+        </p>
+
+        <div class="filter-row" role="group" aria-label="Filter certifications by category">
+          <button type="button" class="filter-btn is-active" onclick="filterCerts(`all`, this)">All Credentials (7)</button>
+          <button type="button" class="filter-btn" onclick="filterCerts(`ai-data`, this)">AI Policy &amp; Data Science</button>
+          <button type="button" class="filter-btn" onclick="filterCerts(`honors`, this)">Healthcare &amp; Service Honors</button>
+          <button type="button" class="filter-btn" onclick="filterCerts(`technical`, this)">Technical &amp; Academic</button>
+        </div>
+
+        <div class="split-grid-asymmetric">
+          <div id="cert-grid" class="cert-grid"></div>
+
+          <aside id="cert-inspector" class="figure-card" aria-live="polite">
+            <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+              <span class="dossier-meta">CREDENTIAL VERIFICATION RECORD</span>
+              <span class="tag" id="cert-detail-badge">VERIFIED</span>
+            </div>
+            <h3 id="cert-detail-title" style="font-family: var(--font-headline); font-size: 1.45rem; line-height: 1.2;"></h3>
+            <p id="cert-detail-issuer" style="color: var(--secondary); font-weight: 600; margin: var(--space-xs) 0 0;"></p>
+            <ul class="dossier-list" id="cert-detail-meta"></ul>
+            <p id="cert-detail-desc" class="prose-muted" style="color: var(--on-surface); margin-top: var(--space-md);"></p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION 05: ACADEMIC HISTORY & LEADERSHIP -->
+      <section id="academic" class="reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">05 / ACADEMIC RECORD</span>
+            <span class="dossier-meta">UNIVERSITY OF JOS &amp; LEADERSHIP</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Computer Science Foundations &amp; Elected Student Leadership</h2>
+        <p class="standfirst">
+          Formal grounding in algorithms, systems software engineering, databases, and quantitative sciences.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Qualification / Role</th>
+                <th>Institution</th>
+                <th>Period / Date</th>
+                <th>Details &amp; Distinctions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>B.Sc. Computer Science</strong></td>
+                <td>University of Jos, Plateau State</td>
+                <td class="td-mono">2015 – 2019 (Grad. Apr 21, 2021)</td>
+                <td>Second Class Honours (Lower Division) • Matric No: <span class="td-mono">UJ/2015/NS/0894</span> • Coursework: Systems Software Engineering, Database Management, Algorithm Analysis, Discrete Mathematics, Networking.</td>
+              </tr>
+              <tr>
+                <td><strong>Welfare Secretary (Elected)</strong></td>
+                <td>NACOSS, University of Jos Chapter</td>
+                <td class="td-mono">2018 / 2019 Session</td>
+                <td>Executive committee officer in the Nigerian Association of Computer Science Students managing student welfare, departmental representation, and event logistics.</td>
+              </tr>
+              <tr>
+                <td><strong>Diploma in Computer Application</strong></td>
+                <td>I Am's Heritage Computer Institute (ICI), Jos</td>
+                <td class="td-mono">2013 – 2014 (Nov 4, 2013)</td>
+                <td>Awarded Lower Credit; foundational systems operations and office computing.</td>
+              </tr>
+              <tr>
+                <td><strong>SSCE (WAEC &amp; NECO)</strong></td>
+                <td>Command Secondary School, Jos</td>
+                <td class="td-mono">2007 – 2013</td>
+                <td>8 Credit passes including English Language, Mathematics, Physics, Chemistry, Biology, and Technical Drawing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 06: CONTACT & VERIFIED REFERENCES -->
+      <section id="contact" class="reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">06 / CORRESPONDENCE</span>
+            <span class="dossier-meta">CONTACT, REFERENCES &amp; DIRECT CHANNELS</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Engage for AI Safety Research, Health Informatics &amp; Advisory Roles</h2>
+        <p class="standfirst">
+          Available for MSc &amp; technical AI safety research collaborations, clinical informatics architecture, and AI governance initiatives.
+        </p>
+
+        <div class="split-grid-balanced">
+          <div class="figure-card">
+            <span class="index-num">DIRECT CHANNELS</span>
+            <ul class="dossier-list" style="margin-top: var(--space-md);">
+              <li>
+                <span class="dl-key">Email Address</span>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-sm); margin-top: var(--space-xs);">
+                  <span class="dl-val" style="margin:0;">matthewajegba@gmail.com</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="contact-copy-email" onclick="copyTextValue(`matthewajegba@gmail.com`, `contact-copy-email`, `Copy`)">Copy</button>
+                </div>
+              </li>
+              <li>
+                <span class="dl-key">Telephone</span>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-sm); margin-top: var(--space-xs);">
+                  <span class="dl-val" style="margin:0;">+234 816 726 6899</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="contact-copy-phone" onclick="copyTextValue(`+234 816 726 6899`, `contact-copy-phone`, `Copy`)">Copy</button>
+                </div>
+              </li>
+              <li>
+                <span class="dl-key">Location &amp; Residence</span>
+                <span class="dl-val">Plot 7127B SSQTRS, Off Bauchi Rd, Jos, Plateau State, Nigeria</span>
+              </li>
+              <li>
+                <span class="dl-key">State of Origin</span>
+                <span class="dl-val">Ogbadibo LGA, Benue State, Nigeria</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <span class="index-num">VERIFIED REFERENCES</span>
+            <ul class="dossier-list" style="margin-top: var(--space-md);">
+              <li>
+                <span class="dl-key">[MAJOR REFEREE] TECHNICAL &amp; AI SAFETY</span>
+                <span class="dl-val" style="color: var(--secondary);">Mr. Jaafaru Jibrin</span>
+                <p class="prose-muted" style="margin-top: 2px; font-size: 0.875rem; color: var(--on-surface);">Research Fellow, University of Texas Medical Branch at Galveston<br>908 Postoffice Street, Galveston, TX 77550, USA<br><span class="td-mono">Email: eed@eagleeyewithdebbie.org</span></p>
+              </li>
+              <li>
+                <span class="dl-key">INSTITUTIONAL &amp; CLINICAL</span>
+                <span class="dl-val" style="color: var(--secondary);">Nurse Paulina Onaji</span>
+                <p class="prose-muted" style="margin-top: 2px; font-size: 0.875rem; color: var(--on-surface);">Department of Nursing Services, National Orthopaedic Hospital / University of Jos<br><span class="td-mono">Tel: +234 803 703 4265</span></p>
+              </li>
+              <li>
+                <span class="dl-key">ACADEMIC &amp; BIOTECHNOLOGY</span>
+                <span class="dl-val" style="color: var(--secondary);">Dr. I. A. Onaji</span>
+                <p class="prose-muted" style="margin-top: 2px; font-size: 0.875rem; color: var(--on-surface);">Department of Pharm. Microbiology &amp; Biotechnology, University of Jos<br><span class="td-mono">Tel: +234 803 857 2554 / +234 802 354 6266</span></p>
+              </li>
+              <li>
+                <span class="dl-key">AI GOVERNANCE &amp; POLICY</span>
+                <span class="dl-val" style="color: var(--secondary);">Ifeoma Ilechukwu</span>
+                <p class="prose-muted" style="margin-top: 2px; font-size: 0.875rem; color: var(--on-surface);">Executive Director &amp; Founder, Africa Strategic Policy &amp; AI Resource Centre (AfriSPARC)<br><span class="td-mono">Email: info@afrisparc.org</span></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER / SOURCE PROVENANCE -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); margin-top: var(--space-lg);">
+      <p class="source-line" style="border-top: none; margin-top: 0; padding-top: 0;">
+        Dossier compiled from Mathew Ujah Ajegba’s Curriculum Vitae, institutional credentials (University of Jos, Jos University Teaching Hospital, AfriSPARC, Digital Bridge Institute / IBM, NYSC, Taraba State College of Nursing &amp; Midwifery, Compunet / ICM), and technical AI safety &amp; health informatics research statements.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    const resumeData = [
+      {
+        id: `juth-dpo`,
+        category: `clinical`,
+        role: `Data Processing Officer (Higher Data Processing Officer)`,
+        org: `Jos University Teaching Hospital (JUTH)`,
+        location: `Jos, Plateau State`,
+        period: `2023 – 2026 (Appointed Mar 2025)`,
+        bullets: [
+          `Co-led the design, rollout, and department-by-department deployment of the hospital’s Electronic Medical Records (EMR) and telemedicine referral workflows.`,
+          `Pivoted implementation from a monolithic launch to phased ward rollout, cutting manual referral turnaround by 65% (from ~4 hours to under 90 minutes) and reclaiming ~12 administrative hours per week.`,
+          `Trained 28 medical and administrative staff across 3 expanded departments while maintaining zero unplanned clinical downtime.`,
+          `Awarded formal 2025 JUTH Certificate of Appreciation by the Chief Medical Director and Director of Administration.`
+        ],
+        architecture: `Engineered database permission hierarchies, user access controls, synchronization checks, data verification pipelines, and audit trails under live hospital privacy and interoperability constraints.`
+      },
+      {
+        id: `healthgrid`,
+        category: `clinical`,
+        role: `Lead Architect &amp; Project Coordinator`,
+        org: `Healthgrid Digital Referral Initiative`,
+        location: `Jos / National Pilot Design`,
+        period: `2025 – 2026 (Ongoing)`,
+        bullets: [
+          `Leading a team of software engineers to build Healthgrid, a modular digital platform managing patient records and inter-facility specialist referrals.`,
+          `Mentored ALX-trained software talent in clinical data architecture, telemedicine protocols, and Nigerian hospital workflows.`,
+          `Structuring an NPHCDA rural primary care pilot across 15 centers targeting 5,000+ patients in Year 1, 50% wait-time reduction, and 60% to 90% data accuracy improvement.`
+        ],
+        architecture: `Modular clinic-to-specialist referral routing designed for low-bandwidth environments, replacing paper registers with structured audit logs and standardized clinical intake schemas.`
+      },
+      {
+        id: `jhpiego-mob`,
+        category: `ngo`,
+        role: `Community Mobilizer`,
+        org: `Jhpiego RISE Project (NGO)`,
+        location: `Taraba State`,
+        period: `2023`,
+        bullets: [
+          `Directed grassroots community mobilization and stakeholder outreach campaigns driving adoption of donor-funded public health interventions.`,
+          `Coordinated traditional community leaders, healthcare extension workers, and beneficiaries to sustain field program continuity.`,
+          `Monitored field operations and synthesized qualitative beneficiary feedback loops to refine service delivery.`
+        ],
+        architecture: `Field operational feedback pipelines linking community-level qualitative insights directly to donor program monitoring and intervention adjustments.`
+      },
+      {
+        id: `jhpiego-rec`,
+        category: `ngo`,
+        role: `Clinical Data Recorder`,
+        org: `Jhpiego RISE Project (NGO)`,
+        location: `Taraba State`,
+        period: `2022`,
+        bullets: [
+          `Managed end-to-end clinical data capture, validation, and database reporting for public health field interventions.`,
+          `Enforced strict patient confidentiality, record completeness, and audit compliance across high-volume beneficiary datasets.`,
+          `Produced structured weekly and monthly statistical reports for project supervisors and donor monitoring teams.`
+        ],
+        architecture: `High-volume clinical data verification workflows enforcing schema consistency, confidentiality boundaries, and traceable audit compliance.`
+      },
+      {
+        id: `nysc-it`,
+        category: `engineering`,
+        role: `IT Lab Technical Support (NYSC Service Year)`,
+        org: `Taraba State College of Nursing and Midwifery`,
+        location: `Jalingo, Taraba State`,
+        period: `2021 – 2022`,
+        bullets: [
+          `Administered computer laboratory operations, network hardware maintenance, and IT systems support for 500+ students and faculty.`,
+          `Delivered hands-on ICT instruction, troubleshooting, and workstation administration supporting healthcare education.`,
+          `Honored with an Official Certificate of Recognition (July 7, 2022) by the College Provost and Registrar for dedication to service.`
+        ],
+        architecture: `Local area network maintenance, multi-seat lab imaging, hardware diagnostics, and instructional computing support for nursing and midwifery cohorts.`
+      },
+      {
+        id: `compunet-siwes`,
+        category: `engineering`,
+        role: `Industrial Attachment Trainee (SIWES)`,
+        org: `Compunet Limited`,
+        location: `Jos, Plateau State`,
+        period: `2019 (6-Month Intensive)`,
+        bullets: [
+          `Completed 6-month practical engineering training in website programming, web hosting technologies, networking, and hardware maintenance.`,
+          `Built and configured dynamic web applications and local network infrastructure alongside senior systems engineers.`
+        ],
+        architecture: `Full-stack web hosting configuration, client-server deployment, structured LAN cabling, and workstation hardware repair.`
+      }
+    ];
+
+    const certData = [
+      {
+        id: `afrisparc`,
+        category: `ai-data`,
+        title: `AI Policy Research & Governance (Completion & Excellence)`,
+        issuer: `Africa Strategic Policy & AI Resource Centre (AfriSPARC)`,
+        date: `October 31, 2026`,
+        code: `AfriSPARC Verified Fellowship Record`,
+        signatory: `Ifeoma Ilechukwu (Executive Director & Founder)`,
+        desc: `Intensive fellowship training covering AI governance frameworks, technical risk assessment, strategic technology adoption, and responsible deployment protocols for emerging model architectures.`
+      },
+      {
+        id: `ibm-adepti`,
+        category: `ai-data`,
+        title: `Advanced Digital Empowerment Programme (ADEPTI)`,
+        issuer: `Digital Bridge Institute (DBI) / IBM Training at JUTH`,
+        date: `November 2025`,
+        code: `DBI / IBM JUTH Cohort`,
+        signatory: `Digital Bridge Institute & IBM Training Faculty`,
+        desc: `Intensive certification in quantitative data analysis, anomaly detection, statistical auditing, and interactive visualization using SPSS and Microsoft Power BI.`
+      },
+      {
+        id: `juth-cert`,
+        category: `honors`,
+        title: `Certificate of Appreciation — Quality Healthcare Delivery`,
+        issuer: `Jos University Teaching Hospital (JUTH)`,
+        date: `2025`,
+        code: `Institutional Commendation`,
+        signatory: `Chief Medical Director & Director of Administration`,
+        desc: `Official institutional commendation recognizing technical leadership under pressure during the phased hospital-wide Electronic Medical Records (EMR) deployment.`
+      },
+      {
+        id: `taraba-cert`,
+        category: `honors`,
+        title: `Certificate of Recognition — Dedication to Duty`,
+        issuer: `Taraba State College of Nursing and Midwifery, Jalingo`,
+        date: `July 7, 2022`,
+        code: `NYSC Institutional Honor`,
+        signatory: `College Provost & Registrar`,
+        desc: `Awarded for sustained IT lab management, network reliability, and instructional ICT support for over 500 nursing and midwifery students and faculty.`
+      },
+      {
+        id: `nysc-cert`,
+        category: `honors`,
+        title: `Certificate of National Service`,
+        issuer: `National Youth Service Corps (NYSC), Nigeria`,
+        date: `July 27, 2021 – July 26, 2022`,
+        code: `Cert No: TR/JOS/2021/143329 • State Code: TR/21B/0720`,
+        signatory: `Director-General, NYSC`,
+        desc: `Satisfactorily completed one full year of mandatory national service deployed to healthcare education technology infrastructure in Taraba State.`
+      },
+      {
+        id: `siwes-cert`,
+        category: `technical`,
+        title: `SIWES Certificate of Completion`,
+        issuer: `Compunet Limited / Institute of Commercial Management (ICM)`,
+        date: `February 2019`,
+        code: `6-Month Engineering Attachment`,
+        signatory: `Compunet Engineering & ICM`,
+        desc: `Certified practical proficiency in website programming and development, web hosting technologies, computer networking, and hardware maintenance.`
+      },
+      {
+        id: `english-cert`,
+        category: `technical`,
+        title: `Attestation of Proficiency in English Language`,
+        issuer: `University of Jos (Office of the Registrar)`,
+        date: `October 2023`,
+        code: `Matric Ref: UJ/2015/NS/0894`,
+        signatory: `Office of the Registrar, University of Jos`,
+        desc: `Official university attestation confirming that English was the sole medium of instruction and all examinations throughout the B.Sc. Computer Science degree.`
+      }
+    ];
+
+    let impactChartInstance = null;
+    let activeCertId = `afrisparc`;
+    let activeCertCategory = `all`;
+    let currentRdpRate = 2.0;
+    let currentRdpLambda = 0.45;
+    let preparedBriefText = ``;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderMath() {
+      const box = document.getElementById(`rdp-katex-box`);
+      if (!box || typeof katex === `undefined`) return;
+      try {
+        katex.render(
+          `R(D, P) = \\min_{p(\\hat{X}|X)} I(X; \\hat{X}) \\quad \\text{s.t.} \\quad \\mathbb{E}[\\Delta(X, \\hat{X})] \\le D,\\; d(p_X, p_{\\hat{X}}) \\le P`,
+          box,
+          { displayMode: true, throwOnError: false }
+        );
+      } catch (err) {
+        box.textContent = `R(D, P) = min I(X; X_hat) s.t. E[Delta(X, X_hat)] <= D, d(p_X, p_X_hat) <= P`;
+      }
+    }
+
+    function renderResume(filterVal) {
+      const container = document.getElementById(`resume-container`);
+      if (!container) return;
+      const items = filterVal === `all` ? resumeData : resumeData.filter(item => item.category === filterVal);
+      container.innerHTML = items.map(item => `
+        <div class="card-wrapper">
+          <article class="resume-card">
+            <div class="resume-header">
+              <div>
+                <h3 class="resume-role">${item.role}</h3>
+                <div class="resume-org">${item.org} — ${item.location}</div>
+              </div>
+              <span class="resume-period">${item.period}</span>
+            </div>
+            <ul class="resume-bullets">
+              ${item.bullets.map(b => `<li>${b}</li>`).join(``)}
+            </ul>
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleResumeDetail(\`${item.id}\`, this)" aria-expanded="false">
+                Inspect Systems Architecture
+              </button>
+            </div>
+            <div id="detail-${item.id}" class="resume-detail-panel">
+              <div class="dl-key" style="margin-bottom: var(--space-xs);">TECHNICAL &amp; GOVERNANCE ARCHITECTURE</div>
+              <div>${item.architecture}</div>
+            </div>
+          </article>
+        </div>
+      `).join(``);
+    }
+
+    function filterResume(filterVal, btnEl) {
+      const group = btnEl ? btnEl.parentElement : null;
+      if (group) {
+        group.querySelectorAll(`.filter-btn`).forEach(b => b.classList.remove(`is-active`));
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderResume(filterVal);
+    }
+
+    function toggleResumeDetail(id, btnEl) {
+      const panel = document.getElementById(`detail-` + id);
+      if (!panel) return;
+      const isOpen = panel.classList.toggle(`is-open`);
+      if (btnEl) {
+        btnEl.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+        btnEl.textContent = isOpen ? `Hide Systems Architecture` : `Inspect Systems Architecture`;
+      }
+    }
+
+    function renderCertGrid(category) {
+      const grid = document.getElementById(`cert-grid`);
+      if (!grid) return;
+      const items = category === `all` ? certData : certData.filter(c => c.category === category);
+      if (!items.some(c => c.id === activeCertId) && items.length > 0) {
+        activeCertId = items[0].id;
+      }
+      grid.innerHTML = items.map(c => `
+        <button type="button" class="cert-card ${c.id === activeCertId ? `is-selected` : ``}" onclick="selectCert(\`${c.id}\`)">
+          <span class="cert-date">${c.date}</span>
+          <span class="cert-title">${c.title}</span>
+          <span class="cert-issuer">${c.issuer}</span>
+        </button>
+      `).join(``);
+      renderCertInspector();
+    }
+
+    function renderCertInspector() {
+      const cert = certData.find(c => c.id === activeCertId) || certData[0];
+      if (!cert) return;
+      const titleEl = document.getElementById(`cert-detail-title`);
+      const issuerEl = document.getElementById(`cert-detail-issuer`);
+      const metaEl = document.getElementById(`cert-detail-meta`);
+      const descEl = document.getElementById(`cert-detail-desc`);
+      const badgeEl = document.getElementById(`cert-detail-badge`);
+
+      if (titleEl) titleEl.textContent = cert.title;
+      if (issuerEl) issuerEl.textContent = cert.issuer;
+      if (descEl) descEl.textContent = cert.desc;
+      if (badgeEl) badgeEl.textContent = cert.date.toUpperCase();
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <li><span class="dl-key">Reference / Code</span><span class="dl-val">${cert.code}</span></li>
+          <li><span class="dl-key">Issuing Authority / Signatory</span><span class="dl-val">${cert.signatory}</span></li>
+        `;
+      }
+    }
+
+    function selectCert(id) {
+      activeCertId = id;
+      renderCertGrid(activeCertCategory);
+    }
+
+    function filterCerts(category, btnEl) {
+      activeCertCategory = category;
+      const group = btnEl ? btnEl.parentElement : null;
+      if (group) {
+        group.querySelectorAll(`.filter-btn`).forEach(b => b.classList.remove(`is-active`));
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderCertGrid(category);
+    }
+
+    function setImpactScenario(mode) {
+      const juthBtn = document.getElementById(`scenario-juth-btn`);
+      const hgBtn = document.getElementById(`scenario-healthgrid-btn`);
+      const titleEl = document.getElementById(`impact-chart-title`);
+      const subEl = document.getElementById(`impact-chart-sub`);
+      const sourceEl = document.getElementById(`impact-chart-source`);
+
+      if (juthBtn) juthBtn.classList.toggle(`is-active`, mode === `juth`);
+      if (hgBtn) hgBtn.classList.toggle(`is-active`, mode === `healthgrid`);
+
+      if (!impactChartInstance) return;
+
+      if (mode === `juth`) {
+        if (titleEl) titleEl.textContent = `JUTH Referral Turnaround: Manual Paper vs. Digital EMR`;
+        if (subEl) subEl.textContent = `Average clinical referral completion time in minutes (lower is better)`;
+        if (sourceEl) sourceEl.textContent = `Source: Jos University Teaching Hospital (JUTH) phased EMR rollout metrics (2023–2026).`;
+        impactChartInstance.data.labels = [`Manual Paper Process`, `Phased Digital EMR`, `Full-Hospital Target (-70%)`];
+        impactChartInstance.data.datasets[0].label = `Referral Wait Time (Minutes)`;
+        impactChartInstance.data.datasets[0].data = [240, 84, 72];
+        impactChartInstance.data.datasets[0].backgroundColor = [
+          getCssToken(`--data-context`),
+          getCssToken(`--data-1`),
+          getCssToken(`--data-3`)
+        ];
+        impactChartInstance.options.scales.y.max = 260;
+      } else {
+        if (titleEl) titleEl.textContent = `Healthgrid NPHCDA Rural Pilot: Data Accuracy Targets`;
+        if (subEl) subEl.textContent = `Patient record accuracy (%) across 15 planned rural primary care centers (5,000+ patients/yr)`;
+        if (sourceEl) sourceEl.textContent = `Source: Healthgrid NPHCDA rural primary care deployment roadmap & target specification.`;
+        impactChartInstance.data.labels = [`Paper Register Baseline`, `Healthgrid Pilot Target`, `JUTH Verified Benchmark`];
+        impactChartInstance.data.datasets[0].label = `Clinical Data Accuracy (%)`;
+        impactChartInstance.data.datasets[0].data = [60, 90, 96];
+        impactChartInstance.data.datasets[0].backgroundColor = [
+          getCssToken(`--data-context`),
+          getCssToken(`--data-2`),
+          getCssToken(`--data-1`)
+        ];
+        impactChartInstance.options.scales.y.max = 100;
+      }
+      impactChartInstance.update();
+    }
+
+    function initImpactChart() {
+      const canvas = document.getElementById(`impactChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const ctx = canvas.getContext(`2d`);
+      const monoFont = getCssToken(`--font-label`);
+      const textColor = getCssToken(`--on-surface-variant`);
+      const gridColor = getCssToken(`--outline-variant`);
+
+      impactChartInstance = new Chart(ctx, {
+        type: `bar`,
+        data: {
+          labels: [`Manual Paper Process`, `Phased Digital EMR`, `Full-Hospital Target (-70%)`],
+          datasets: [{
+            label: `Referral Wait Time (Minutes)`,
+            data: [240, 84, 72],
+            backgroundColor: [
+              getCssToken(`--data-context`),
+              getCssToken(`--data-1`),
+              getCssToken(`--data-3`)
+            ],
+            borderRadius: 4,
+            barThickness: 44
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: getCssToken(`--on-surface`),
+              titleFont: { family: monoFont },
+              bodyFont: { family: monoFont }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: textColor, font: { family: monoFont, size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              max: 260,
+              grid: { color: gridColor },
+              ticks: { color: textColor, font: { family: monoFont, size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function computeRdpMetrics(rate, lambdaP) {
+      // Base rate-distortion curve R(D) = 0.5 * ln(1 / D) => D_base = exp(-2 * R)
+      const dBase = Math.exp(-1.15 * rate);
+      // Enforcing perceptual realism (lambdaP -> 1) increases distortion penalty up to 2x at perfect perception
+      const dActual = Math.min(0.95, dBase * (1 + 0.85 * Math.pow(lambdaP, 1.35)));
+      const pGap = Math.max(0.01, (1 - lambdaP) * (0.42 * Math.exp(-0.35 * rate)));
+      // Hallucination / drift risk rises when realism weight is high relative to capacity budget
+      const driftRisk = Math.min(0.99, (0.55 * dActual + 0.45 * (lambdaP / Math.max(0.6, rate))));
+      return { dBase, dActual, pGap, driftRisk };
+    }
+
+    function renderRdpSvg() {
+      const rate = currentRdpRate;
+      const lambdaP = currentRdpLambda;
+      const { dActual, pGap, driftRisk } = computeRdpMetrics(rate, lambdaP);
+
+      const valRate = document.getElementById(`val-rate`);
+      const valLambda = document.getElementById(`val-lambda`);
+      const outD = document.getElementById(`rdp-out-distortion`);
+      const outP = document.getElementById(`rdp-out-perception`);
+      const outRisk = document.getElementById(`rdp-out-risk`);
+      const badge = document.getElementById(`rdp-regime-badge`);
+
+      if (valRate) valRate.textContent = rate.toFixed(2);
+      if (valLambda) valLambda.textContent = lambdaP.toFixed(2);
+      if (outD) outD.textContent = dActual.toFixed(3);
+      if (outP) outP.textContent = pGap.toFixed(3);
+      if (outRisk) outRisk.textContent = driftRisk.toFixed(2);
+
+      if (badge) {
+        badge.className = `tag`;
+        if (driftRisk < 0.30) {
+          badge.classList.add(`tag-positive`);
+          badge.textContent = `VERIFIED BOUND`;
+        } else if (driftRisk < 0.50) {
+          badge.classList.add(`tag-slate`);
+          badge.textContent = `ELEVATED TRADEOFF`;
+        } else {
+          badge.classList.add(`tag-error`);
+          badge.textContent = `HIGH DRIFT RISK`;
+        }
+      }
+
+      // Map D in [0.02, 0.95] -> X in [56, 465]; R in [0.4, 4.0] -> Y in [268, 32]
+      function mapX(d) { return 56 + ((d - 0.02) / 0.93) * 409; }
+      function mapY(r) { return 268 - ((r - 0.4) / 3.6) * 236; }
+
+      let basePath = ``;
+      let shiftPath = ``;
+      for (let i = 0; i <= 32; i++) {
+        const rStep = 0.6 + (i / 32) * 3.2;
+        const m = computeRdpMetrics(rStep, lambdaP);
+        const bx = mapX(Math.min(0.95, m.dBase)).toFixed(1);
+        const sx = mapX(Math.min(0.95, m.dActual)).toFixed(1);
+        const y = mapY(rStep).toFixed(1);
+        basePath += (i === 0 ? `M ` : ` L `) + `${bx} ${y}`;
+        shiftPath += (i === 0 ? `M ` : ` L `) + `${sx} ${y}`;
+      }
+
+      const baseEl = document.getElementById(`rdp-base-curve`);
+      const shiftEl = document.getElementById(`rdp-shifted-curve`);
+      const ptEl = document.getElementById(`rdp-point`);
+      const gxEl = document.getElementById(`rdp-guide-x`);
+      const gyEl = document.getElementById(`rdp-guide-y`);
+      const lblEl = document.getElementById(`rdp-point-label`);
+
+      if (baseEl) baseEl.setAttribute(`d`, basePath);
+      if (shiftEl) shiftEl.setAttribute(`d`, shiftPath);
+
+      const px = mapX(dActual);
+      const py = mapY(rate);
+      if (ptEl) {
+        ptEl.setAttribute(`cx`, px.toFixed(1));
+        ptEl.setAttribute(`cy`, py.toFixed(1));
+      }
+      if (gxEl) {
+        gxEl.setAttribute(`x1`, px.toFixed(1));
+        gxEl.setAttribute(`y1`, py.toFixed(1));
+        gxEl.setAttribute(`x2`, px.toFixed(1));
+        gxEl.setAttribute(`y2`, `270`);
+      }
+      if (gyEl) {
+        gyEl.setAttribute(`x1`, `56`);
+        gyEl.setAttribute(`y1`, py.toFixed(1));
+        gyEl.setAttribute(`x2`, px.toFixed(1));
+        gyEl.setAttribute(`y2`, py.toFixed(1));
+      }
+      if (lblEl) {
+        const anchorRight = px > 350;
+        lblEl.setAttribute(`x`, (anchorRight ? px - 12 : px + 12).toFixed(1));
+        lblEl.setAttribute(`y`, (py - 8).toFixed(1));
+        lblEl.setAttribute(`text-anchor`, anchorRight ? `end` : `start`);
+        lblEl.textContent = `D=${dActual.toFixed(2)}, R=${rate.toFixed(1)}`;
+      }
+    }
+
+    function updateRdpRate(val) {
+      currentRdpRate = parseFloat(val);
+      renderRdpSvg();
+    }
+
+    function updateRdpLambda(val) {
+      currentRdpLambda = parseFloat(val);
+      renderRdpSvg();
+    }
+
+    function applyRdpPreset(rate, lambdaP) {
+      currentRdpRate = rate;
+      currentRdpLambda = lambdaP;
+      const rSlider = document.getElementById(`slider-rate`);
+      const lSlider = document.getElementById(`slider-lambda`);
+      if (rSlider) rSlider.value = String(rate);
+      if (lSlider) lSlider.value = String(lambdaP);
+      renderRdpSvg();
+    }
+
+    function copyTextValue(text, btnId, defaultLabel) {
+      const btn = document.getElementById(btnId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (btn) {
+            btn.textContent = `Copied`;
+            setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+          }
+        }).catch(() => {
+          if (btn) btn.textContent = text;
+        });
+      } else if (btn) {
+        btn.textContent = text;
+      }
+    }
+
+    function prepareInquiry(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById(`inq-name`);
+      const topicEl = document.getElementById(`inq-topic`);
+      const msgEl = document.getElementById(`inq-msg`);
+      const statusEl = document.getElementById(`inq-status`);
+      const copyBtn = document.getElementById(`copy-brief-btn`);
+
+      if (!nameEl || !topicEl || !msgEl || !statusEl) return;
+
+      const sender = nameEl.value.trim();
+      const topic = topicEl.value;
+      const message = msgEl.value.trim();
+
+      if (sender.length < 2 || message.length < 10) {
+        statusEl.className = `form-status is-visible is-error`;
+        statusEl.textContent = `Missing details: Please enter your name/organization and a message of at least 10 characters before preparing the brief.`;
+        if (copyBtn) copyBtn.disabled = true;
+        return;
+      }
+
+      preparedBriefText = `To: Mathew Ujah Ajegba (matthewajegba@gmail.com)\nFrom: ${sender}\nSubject: ${topic}\n\n${message}`;
+      statusEl.className = `form-status is-visible is-success`;
+      statusEl.textContent = `Brief prepared for "${topic}". Click "Copy Formatted Brief" to paste directly into your email client.`;
+      if (copyBtn) copyBtn.disabled = false;
+    }
+
+    function copyPreparedBrief() {
+      if (!preparedBriefText) return;
+      copyTextValue(preparedBriefText, `copy-brief-btn`, `Copy Formatted Brief`);
+    }
+
+    function initRevealObserver() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+      renderMath();
+      renderResume(`all`);
+      renderCertGrid(`all`);
+      renderRdpSvg();
+      initImpactChart();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
